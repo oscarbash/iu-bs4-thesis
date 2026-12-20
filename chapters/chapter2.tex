@@ -68,7 +68,7 @@ variants, or markup placeholders are not supported.
 
 \textbf{Project Fluent} \cite{fluent} is a modern
 ecosystem-independent localization framework. It uses custom syntax
-for messages inspired by ICU MessageFormat \cite{icumf} with many
+for messages inspired by ICU MessageFormat \cite{icumf1} with many
 advanced features such as asymmetric translation, pluralization, or
 grammatical gender. Fluent is often regarded the most linguistically
 expressive and feature-rich framework. While it is not type-safe by
@@ -94,14 +94,15 @@ placeholders.
 \textbf{Paraglide JS} \cite{paraglide} is a modern i18n framework in
 the JS ecosystem. It is spiritually similar to my work in that it
 uses a compiler to generate type-safe bindings. Paraglide provides
-custom syntax for messages, but its plugin system allows using ICUMF1
-\cite{icumf1}. While not as mature as other options, Paraglide
+custom syntax for messages, but its plugin system allows using ICU
+MessageFormat \cite{icumf1}. While not as mature as other options, Paraglide
 provides important features such as pluralization, message variants,
 or markup placeholders. However, it doesn't support nested messages,
 dynamic locale loading, or message hierarchies (namespaces).
 
-Finally, \textbf{Mulan}, the tool behind this paper. A compiler-based type-safe
-framework independent from any specific ecosystem (akin to gettext
+Finally, \textbf{Mulan}, the tool behind this thesis. A
+compiler-based type-safe framework independent from any specific
+ecosystem (akin to gettext
 or Fluent). Mulan uses custom syntax to ensure complete type-safety
 and control features. Although the only supported programming
 language right now is Rust, new platforms will be added. Likewise,
