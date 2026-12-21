@@ -28,7 +28,9 @@ The pattern introduced earlier can be expressed as a function of type
 \texttt{fn(String, Int) -> String} (passing a string and a number
 will return a string). Since the i18n framework I am building
 prioritizes type safety, I can leverage this idea to make every
-individual message template type-safe to call.
+individual message template type-safe to call. Today, Mulan supports
+string and markup functions, and other data types (e.g., numbers) are
+in progress.
 
 Couto et al. conducted a systematic mapping study \cite{couto2026}
 showing how localization influences user experience. Various flaws
@@ -68,7 +70,7 @@ variants, or markup placeholders are not supported.
 
 \textbf{Project Fluent} \cite{fluent} is a modern
 ecosystem-independent localization framework. It uses custom syntax
-for messages inspired by ICU MessageFormat \cite{icumf} with many
+for messages inspired by ICU MessageFormat \cite{icumf1} with many
 advanced features such as asymmetric translation, pluralization, or
 grammatical gender. Fluent is often regarded the most linguistically
 expressive and feature-rich framework. While it is not type-safe by
@@ -94,18 +96,20 @@ placeholders.
 \textbf{Paraglide JS} \cite{paraglide} is a modern i18n framework in
 the JS ecosystem. It is spiritually similar to my work in that it
 uses a compiler to generate type-safe bindings. Paraglide provides
-custom syntax for messages, but its plugin system allows using ICUMF1
-\cite{icumf1}. While not as mature as other options, Paraglide
-provides important features such as pluralization, message variants,
-or markup placeholders. However, it doesn't support nested messages,
-dynamic locale loading, or message hierarchies (namespaces).
+custom syntax for messages, but its plugin system allows using ICU
+MessageFormat \cite{icumf1}. While not as mature as other options,
+Paraglide provides important features such as pluralization, message
+variants, or markup placeholders. However, it doesn't support nested
+messages, dynamic locale loading, or message hierarchies (namespaces).
 
-Finally, \textbf{Mulan}, the tool behind this paper. A compiler-based type-safe
-framework independent from any specific ecosystem (akin to gettext
-or Fluent). Mulan uses custom syntax to ensure complete type-safety
-and control features. Although the only supported programming
-language right now is Rust, new platforms will be added. Likewise,
-new functionality is being added continuously. The current basic
+Finally, \textbf{Mulan}, the tool behind this thesis. A
+compiler-based type-safe framework independent from any specific
+ecosystem (akin to gettext or Fluent). Mulan uses custom syntax to
+ensure complete type-safety and control features. For the features
+supported today, it checks message names, parameters, and internal
+locale consistency. Although the only supported programming language
+right now is Rust, new platforms will be added. Likewise, new
+functionality is being added continuously. The current basic
 prototype serves as a solid foundation for new features.
 
 \textit{

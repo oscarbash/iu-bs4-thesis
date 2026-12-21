@@ -3,7 +3,7 @@
 \section{Terminology}
 
 To avoid ambiguity, it is important to establish definitions for
-terms used throughout this paper. The terms below may have other
+terms used throughout this thesis. The terms below may have other
 broader definitions, but I will focus on certain meanings relevant to my work.
 
 A \textbf{locale} is a specific set of conventions of a cultural region.
@@ -42,9 +42,18 @@ to only support one ecosystem (e.g., JavaScript, Python, Android).
 Different frameworks have different developer workflows and vary
 by their quality and capabilities.
 
-Although programming-language-agnostic tools exist, they are not
-type-safe. Most frameworks depend on runtime lookups, which may be
-error-prone and lead to poorer developer experience.
+Although programming-language-agnostic tools exist, their type-safety
+depends on the ecosystem. For example, Project Fluent \cite{fluent}
+has no parameter types: values are converted at runtime, and errors
+are collected into a list. If a program passes the string
+\texttt{"1"} instead of the number~1 to a message with plural
+variants, Fluent prints \enquote{You have 1 emails.} without any
+error. Third-party drivers add compile-time checks for some languages
+(Rust, TypeScript, Dart), but each checks different things: e.g.,
+Rust's i18n-embed \cite{i18n-embed} checks names but not types, and
+translations are not checked at all. Most other frameworks depend on
+runtime lookups, which may be error-prone and lead to poorer
+developer experience.
 
 Currently, no single i18n solution offers ecosystem independence
 with consistent ergonomics and type-safety for every supported platform.
@@ -52,8 +61,8 @@ I am looking to fill this gap with my work.
 
 \section{Project Idea}
 
-I present a new i18n framework that combines these features.
-{\hypersetup{urlcolor=black}\href{https://xkcd.com/927/}{[927]}} This
+I present a new i18n framework that combines these features.%
+\footnote{The obligatory xkcd: \url{https://xkcd.com/927/}.} This
 framework is called \textbf{Mulan} (portmanteau of \textit{multi} +
 \textit{language}). The goal of my tool is to consistently provide
 the same functionality, type-safety, and developer experience for every
