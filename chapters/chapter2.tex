@@ -28,7 +28,9 @@ The pattern introduced earlier can be expressed as a function of type
 \texttt{fn(String, Int) -> String} (passing a string and a number
 will return a string). Since the i18n framework I am building
 prioritizes type safety, I can leverage this idea to make every
-individual message template type-safe to call.
+individual message template type-safe to call. Today, Mulan supports
+string and markup functions, and other data types (e.g., numbers) are
+in progress.
 
 Couto et al. conducted a systematic mapping study \cite{couto2026}
 showing how localization influences user experience. Various flaws
@@ -103,10 +105,12 @@ dynamic locale loading, or message hierarchies (namespaces).
 Finally, \textbf{Mulan}, the tool behind this thesis. A
 compiler-based type-safe framework independent from any specific
 ecosystem (akin to gettext or Fluent). Mulan uses custom syntax to
-ensure complete type-safety and control features. Although the only
-supported programming language right now is Rust, new platforms will
-be added. Likewise, new functionality is being added continuously.
-The current basic prototype serves as a solid foundation for new features.
+ensure complete type-safety and control features. For the features
+it supports today, the compiler checks message names, parameters, and
+internal locale consistency. Although the only supported programming
+language right now is Rust, new platforms will be added. Likewise,
+new functionality is being added continuously. The current basic
+prototype serves as a solid foundation for new features.
 
 \textit{
   Other relevant projects include \textbf{typesafe-i18n}

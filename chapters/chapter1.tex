@@ -42,9 +42,18 @@ to only support one ecosystem (e.g., JavaScript, Python, Android).
 Different frameworks have different developer workflows and vary
 by their quality and capabilities.
 
-Although programming-language-agnostic tools exist, they are not
-type-safe. Most frameworks depend on runtime lookups, which may be
-error-prone and lead to poorer developer experience.
+Although programming-language-agnostic tools exist, their type-safety
+depends on the ecosystem. For example, Project Fluent \cite{fluent}
+has no parameter types: values are converted at runtime, and errors
+are only collected into a list. If a program passes the string
+\texttt{"1"} instead of the number~1 to a message with plural
+variants, Fluent prints \enquote{You have 1 emails.} without any
+error. Third-party drivers add compile-time checks for some languages
+(Rust, TypeScript, Dart), but each checks different things:
+i18n-embed \cite{i18n-embed} checks names but not types, and
+translations are not checked at all. Most other frameworks depend on
+runtime lookups, which may be error-prone and lead to poorer developer
+experience.
 
 Currently, no single i18n solution offers ecosystem independence
 with consistent ergonomics and type-safety for every supported platform.
