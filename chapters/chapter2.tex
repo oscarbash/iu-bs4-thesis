@@ -79,8 +79,8 @@ default, it has several type-safe drivers. They include i18n-embed
 for Rust \cite{i18n-embed} (type-safety through macros), Fluent-Typed
 for Rust \cite{fluent-typed} (type-safety through generating getter
 functions), and fluent-typescript for JS/TS \cite{fluent-typescript}
-(type-safety through generating type definitions). While there are
-libraries for other programming languages, I have not found other
+(type-safety through generating type definitions). Even though Fluent
+has libraries for other programming languages, I have not found other
 type-safe solutions.
 
 \textbf{i18next} \cite{i18next} is the most widely used i18n
@@ -100,7 +100,7 @@ uses a compiler to generate type-safe bindings. Paraglide provides
 custom syntax for messages, but its plugin system allows using ICU
 MessageFormat \cite{icumf1}. While not as mature as other options,
 Paraglide provides important features such as pluralization, message
-variants, or markup placeholders. However, it doesn't support nested
+variants, or markup placeholders. However, it does not support nested
 messages, dynamic locale loading, or message hierarchies (namespaces).
 
 Finally, \textbf{Mulan}, the tool behind this thesis. A
