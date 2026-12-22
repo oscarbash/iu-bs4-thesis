@@ -56,6 +56,7 @@ bibliography = {References},}
 \hypersetup{colorlinks=true, linkcolor=black, citecolor=black}
 \usepackage{paralist}
 \usepackage{listings}
+\usepackage{varwidth}
 \usepackage{zed-csp}
 \usepackage{fancyhdr}
 \usepackage{csquotes}
@@ -63,6 +64,27 @@ bibliography = {References},}
 % \usepackage{anyfontsize}
 % \usepackage{mathptmx}
 % \usepackage{t1enc}
+
+\definecolor{code-keyword}{RGB}{0,128,0}
+\definecolor{code-type}{RGB}{0,0,160}
+\definecolor{code-string}{RGB}{186,33,33}
+\definecolor{code-comment}{RGB}{110,110,110}
+\lstset{
+  basicstyle=\ttfamily\small\setstretch{1},
+  columns=fullflexible,
+  keywordstyle=\color{code-keyword}\bfseries,
+  keywordstyle=[2]\color{code-type},
+  stringstyle=\color{code-string},
+  commentstyle=\color{code-comment}\itshape,
+}
+% Mulan locale files (YAML).
+\lstdefinelanguage{locale}{
+  morekeywords={params,match,case,then,default},
+  morekeywords=[2]{Int,String},
+  morestring=[b]",
+  morecomment=[l]\#,
+  sensitive=true,
+}
 
 \usepackage{chngcntr}
 \usepackage{upgreek}
