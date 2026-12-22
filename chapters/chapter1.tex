@@ -103,3 +103,26 @@ compilation target, message nesting, and message variants. While not
 universal, message variants can emulate other features, such as
 pluralization, to a certain degree. Combined with message nesting,
 they can rather ergonomically allow changing a message's structure dynamically.
+For example:
+
+\begin{center}
+  \begin{varwidth}{\linewidth}
+\begin{lstlisting}[language=locale]
+apple-form:
+  - params: { n: Int }
+  - match:
+      - { case: { n: 1 }, then: "one apple" }
+      - { case: default, then: "many apples" }
+msg: "I have {t.apple-form(n)}."
+\end{lstlisting}
+  \end{varwidth}
+\end{center}
+
+In the future (possibly beyond this thesis), I plan to support real
+pluralization with per-language plural rules from CLDR \cite{cldr}.
+
+My current goal is to make all diagnostics of Rzk's type checker
+(errors, warnings, and hints) come from Mulan, so that no message
+text stays hard-coded in Haskell. In my thesis work, I can focus on
+the default type checker. Then, the classic type checker, the CLI,
+and the language server can be moved to Mulan later in a similar fashion.
