@@ -49,6 +49,17 @@ individual message template type-safe to call. Today, Mulan supports
 string and markup functions, and other data types (e.g., numbers) are
 in progress.
 
+Later, Hinze \cite{hinze2003} wrote Danvy's \texttt{printf} in
+Haskell with type classes, and Asai \cite{asai2009} found three more
+ways to type it with delimited continuations. These works show that
+typed string formatting interests researchers and that the idea is
+feasible and useful. However, in these papers, format strings are
+part of the program's code, so the compiler can check them natively.
+In contrast, typical i18n scenarios assume that messages are stored
+in separate non-code files the compiler cannot reach. This is exactly
+the gap my work focuses on: Mulan's solution is to read these files
+and generate typed functions from them.
+
 \section{Existing Tools}
 
 Below is a brief analysis of existing internationalization solutions.
