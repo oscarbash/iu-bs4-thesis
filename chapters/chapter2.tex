@@ -2,18 +2,35 @@
 
 Since my thesis project is predominantly engineering, the literature
 review mostly focuses on existing practical solutions for i18n in
-software products. Although scientific research on this topic has
-been conducted, it is rather sparse. Therefore, to avoid being
-out-of-touch with the state of the art, my main priority is to
-analyze and compare real-world technologies.
+software products. While scientific research on this topic has been
+conducted, my main priority is to analyze and compare real-world
+technologies, to avoid being out of touch with the state of the art.
 
-\section{Related Research}
+\section{Scientific Research}
 
 % \textit{
 %   Более подробно рассказать про \cite{barbour1997, he2002}, их
 %   находки и выводы, что я могу применить в своём проекте, с чем
 %   расхожусь, что не беру в область своей работы.
 % }
+
+Couto et al. conducted a systematic mapping study \cite{couto2026}
+showing how localization influences user experience. Various flaws
+such as broken layout, mistranslations, or foreign conventions are
+visible to users and they damage company reputation. The authors
+propose testing strategies to detect and mitigate these issues. As
+much as I understand the importance of UX, my project explicitly does
+not address it. I specifically mentioned this study to highlight the
+focus of my work. Mulan does not solve all l10n issues; it is an
+internationalization framework that provides developers with a way to
+localize their applications conveniently and safely. I apply Apple's
+philosophy: \enquote{Give people wonderful tools, and they'll do wonderful
+things.} Maintaining translation and rendering accuracy is outside of
+my tool's scope; application developers are responsible for quality
+of their products. Highlighting my priorities is crucial to avoid
+false expectations.
+
+\subsection{Typed String Formatting}
 
 In \cite{danvy1998}, the author raises the problem of how non-trivial
 expressing a C-like \texttt{printf} function in statically typed
@@ -32,23 +49,7 @@ individual message template type-safe to call. Today, Mulan supports
 string and markup functions, and other data types (e.g., numbers) are
 in progress.
 
-Couto et al. conducted a systematic mapping study \cite{couto2026}
-showing how localization influences user experience. Various flaws
-such as broken layout, mistranslations, or foreign conventions are
-visible to users and they damage company reputation. The authors
-propose testing strategies to detect and mitigate these issues. As
-much as I understand the importance of UX, my project explicitly does
-not address it. I specifically mentioned this study to highlight the
-focus of my work. Mulan does not solve all l10n issues; it is an
-internationalization framework that provides developers with a way to
-localize their applications conveniently and safely. I apply Apple's
-philosophy: \enquote{Give people wonderful tools, and they'll do wonderful
-things.} Maintaining translation and rendering accuracy is outside of
-my tool's scope; application developers are responsible for quality
-of their products. Highlighting my priorities is crucial to avoid
-false expectations.
-
-\section{Existing Projects}
+\section{Existing Tools}
 
 Below is a brief analysis of existing internationalization solutions.
 Of course, listing all solutions is neither possible nor meaningful.
