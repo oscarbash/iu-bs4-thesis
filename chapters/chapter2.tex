@@ -60,6 +60,20 @@ in separate non-code files the compiler cannot reach. This is exactly
 the gap my work focuses on: Mulan's solution is to read these files
 and generate typed functions from them.
 
+\section{Message Formats}
+
+ICU MessageFormat...
+
+MessageFormat2...
+
+While not using these formats directly, I have been taking
+inspiration from them to design Mulan. I chose to develop custom
+syntax for message templates so that I can control all features and
+build new ones in the future directly into the language with
+convenience in mind (e.g., emoji shortcodes, HTML character entities,
+smart punctuation), while guaranteeing full type-safety. For now, I
+do not plan to support ICU MessageFormat or MessageFormat 2.
+
 \section{Existing Tools}
 
 Below is a brief analysis of existing internationalization solutions.
