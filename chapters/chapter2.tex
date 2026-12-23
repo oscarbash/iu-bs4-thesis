@@ -2,18 +2,37 @@
 
 Since my thesis project is predominantly engineering, the literature
 review mostly focuses on existing practical solutions for i18n in
-software products. Although scientific research on this topic has
-been conducted, it is rather sparse. Therefore, to avoid being
-out-of-touch with the state of the art, my main priority is to
-analyze and compare real-world technologies.
+software products. While scientific research on this topic has been
+conducted, my main priority is to analyze and compare real-world
+technologies, to avoid being out of touch with the state of the art.
 
-\section{Related Research}
+\section{Scientific Research}
 
 % \textit{
 %   Более подробно рассказать про \cite{barbour1997, he2002}, их
 %   находки и выводы, что я могу применить в своём проекте, с чем
 %   расхожусь, что не беру в область своей работы.
 % }
+
+Couto et al. conducted a systematic mapping study \cite{couto2026}
+showing how localization influences user experience. Various flaws
+such as broken layout, mistranslations, or foreign conventions are
+visible to users and they damage company reputation. The authors
+propose testing strategies to detect and mitigate these issues. As
+much as I understand the importance of UX, my project explicitly does
+not address it. I specifically mentioned this study to highlight the
+focus of my work. Mulan does not solve all l10n issues; it is an
+internationalization framework that provides developers with a way to
+localize their applications conveniently and safely. \enquote{Give
+people wonderful tools, and they'll do wonderful things.}%
+\footnote{The quote is from Apple's \enquote{Wonderful Tools} video:
+\url{https://www.dandad.org/work/d-ad-awards-archive/apple-wonderful-tools}.}
+Maintaining translation and rendering accuracy is outside of
+my tool's scope; application developers are responsible for quality
+of their products. Highlighting my priorities is crucial to avoid
+false expectations.
+
+\subsection{Typed String Formatting}
 
 In \cite{danvy1998}, the author raises the problem of how non-trivial
 expressing a C-like \texttt{printf} function in statically typed
@@ -32,23 +51,54 @@ individual message template type-safe to call. Today, Mulan supports
 string and markup functions, and other data types (e.g., numbers) are
 in progress.
 
-Couto et al. conducted a systematic mapping study \cite{couto2026}
-showing how localization influences user experience. Various flaws
-such as broken layout, mistranslations, or foreign conventions are
-visible to users and they damage company reputation. The authors
-propose testing strategies to detect and mitigate these issues. As
-much as I understand the importance of UX, my project explicitly does
-not address it. I specifically mentioned this study to highlight the
-focus of my work. Mulan does not solve all l10n issues; it is an
-internationalization framework that provides developers with a way to
-localize their applications conveniently and safely. I apply Apple's
-philosophy: \enquote{Give people wonderful tools, and they'll do wonderful
-things.} Maintaining translation and rendering accuracy is outside of
-my tool's scope; application developers are responsible for quality
-of their products. Highlighting my priorities is crucial to avoid
-false expectations.
+Later, Hinze \cite{hinze2003} wrote Danvy's \texttt{printf} in
+Haskell with type classes, and Asai \cite{asai2009} found three more
+ways to type it with delimited continuations. These works show that
+typed string formatting interests researchers and that the idea is
+feasible and useful. However, in these papers, format strings are
+part of the program's code, so the compiler can check them natively.
+In contrast, typical i18n scenarios assume that messages are stored
+in separate non-code files the compiler cannot reach. This is exactly
+the gap my work focuses on: Mulan's solution is to read these files
+and generate typed functions from them.
 
-\section{Existing Projects}
+\section{Message Formats}
+
+ICU MessageFormat \cite{icumf1} is a popular standard for
+translatable messages. It inspired Fluent's syntax, and i18next and
+Paraglide support it directly through plugins. MessageFormat defines
+advanced features such as number and date formatting, plural and
+select variants, and nested messages inside variants, but the
+standard has no markup function injections or custom functions. The
+format itself does not define when parameter types are checked.
+Runtime libraries, such as FormatJS \cite{formatjs}, only read them
+when they format a message. Some tools check them at compile time:
+next-intl \cite{next-intl} can infer TypeScript types from them (as
+an opt-in feature), and Flutter \cite{flutter-l10n} generates Dart
+methods from messages whose parameter types are declared next to
+them. Ultimately, these tools only work in their own ecosystem, each
+with specific caveats.
+
+MessageFormat 2 \cite{icumf2}, its successor by the Unicode
+Consortium, became stable in CLDR 47 in 2025 \cite{cldr47}. It
+extends the feature set with custom functions, variable declarations,
+variants chosen by several selectors, and markup. With declarations,
+a message lists its parameters and their types in its own source,
+which makes compile-time checks easier. However, the standard only
+defines how messages are formatted and leaves typed bindings to
+tools. The only such tool I found is \texttt{@ccssmnn/intl}
+\cite{ccssmnn-intl}, a young (and seemingly abandoned) TypeScript
+library that only supports a subset of MessageFormat 2.
+
+While not using these formats directly, I have been taking
+inspiration from them to design Mulan. I chose to develop custom
+syntax for message templates so that I can control all features and
+build new ones in the future directly into the language with
+convenience in mind (e.g., emoji shortcodes, HTML character entities,
+smart punctuation), while guaranteeing full type-safety. For now, I
+do not plan to support ICU MessageFormat or MessageFormat 2.
+
+\section{Existing Tools}
 
 Below is a brief analysis of existing internationalization solutions.
 Of course, listing all solutions is neither possible nor meaningful.
@@ -72,26 +122,29 @@ variants, or markup placeholders are not supported.
 ecosystem-independent localization framework. It uses custom syntax
 for messages inspired by ICU MessageFormat \cite{icumf1} with many
 advanced features such as asymmetric translation, pluralization, or
-grammatical gender. Fluent is often regarded the most linguistically
-expressive and feature-rich framework. While it is not type-safe by
-default, it has several type-safe drivers. They include i18n-embed
-for Rust \cite{i18n-embed} (type-safety through macros), Fluent-Typed
-for Rust \cite{fluent-typed} (type-safety through generating getter
+grammatical gender. The framework is designed so that translators can
+\enquote{use the entire expressive power of their language}
+\cite{fluent}. While it is not type-safe by default, it has several
+type-safe drivers. They include i18n-embed for Rust \cite{i18n-embed}
+(type-safety through macros), Fluent-Typed for Rust
+\cite{fluent-typed} (type-safety through generating getter
 functions), and fluent-typescript for JS/TS \cite{fluent-typescript}
-(type-safety through generating type definitions). While there are
-libraries for other programming languages, I have not found other
+(type-safety through generating type definitions). Even though Fluent
+has libraries for other programming languages, I have not found other
 type-safe solutions.
 
-\textbf{i18next} \cite{i18next} is the most widely used i18n
-framework made for the JavaScript ecosystem. Being mature and
-feature-rich, its creators claim that \enquote{there is no real i18n
-case that could not be solved with i18next.} The framework uses
-custom syntax for messages, but also supports ICU MessageFormat
-\cite{icumf1} and its successor MessageFormat 2 \cite{icumf2}, the
-industry-standard i18n language, through plugins. With proper setup,
-i18next can generate TypeScript definitions for type-safety, which
-covers most simple cases such as misspelled message keys or invalid
-placeholders.
+\textbf{i18next} \cite{i18next} is by far the most widely used i18n
+framework made for the JavaScript ecosystem.%
+\footnote{Downloads on npm in Fall, 2026:
+\url{https://npm-stat.com/charts.html?package=i18next&package=vue-i18n&package=react-intl&package=@inlang/paraglide-js&package=@fluent/bundle&from=2026-09-01&to=2026-12-01}.}
+It is mature and feature-rich, and its creators claim that
+\enquote{there is no real i18n case that could not be solved with
+i18next.} The framework uses custom syntax for messages, but also
+supports ICU MessageFormat \cite{icumf1} and its successor
+MessageFormat 2 \cite{icumf2}, the industry-standard i18n language,
+through plugins. With proper setup, i18next can generate TypeScript
+definitions for type-safety, which covers most simple cases such as
+misspelled message keys or invalid placeholders.
 
 \textbf{Paraglide JS} \cite{paraglide} is a modern i18n framework in
 the JS ecosystem. It is spiritually similar to my work in that it
@@ -99,7 +152,7 @@ uses a compiler to generate type-safe bindings. Paraglide provides
 custom syntax for messages, but its plugin system allows using ICU
 MessageFormat \cite{icumf1}. While not as mature as other options,
 Paraglide provides important features such as pluralization, message
-variants, or markup placeholders. However, it doesn't support nested
+variants, or markup placeholders. However, it does not support nested
 messages, dynamic locale loading, or message hierarchies (namespaces).
 
 Finally, \textbf{Mulan}, the tool behind this thesis. A
