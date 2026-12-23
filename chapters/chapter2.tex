@@ -133,16 +133,18 @@ functions), and fluent-typescript for JS/TS \cite{fluent-typescript}
 has libraries for other programming languages, I have not found other
 type-safe solutions.
 
-\textbf{i18next} \cite{i18next} is the most widely used i18n
-framework made for the JavaScript ecosystem. Being mature and
-feature-rich, its creators claim that \enquote{there is no real i18n
-case that could not be solved with i18next.} The framework uses
-custom syntax for messages, but also supports ICU MessageFormat
-\cite{icumf1} and its successor MessageFormat 2 \cite{icumf2}, the
-industry-standard i18n language, through plugins. With proper setup,
-i18next can generate TypeScript definitions for type-safety, which
-covers most simple cases such as misspelled message keys or invalid
-placeholders.
+\textbf{i18next} \cite{i18next} is by far the most widely used i18n
+framework made for the JavaScript ecosystem.%
+\footnote{Downloads on npm in Fall, 2026:
+\url{https://npm-stat.com/charts.html?package=i18next&package=vue-i18n&package=react-intl&package=@inlang/paraglide-js&package=@fluent/bundle&from=2026-09-01&to=2026-12-01}.}
+Being mature and feature-rich, its creators claim that \enquote{there
+is no real i18n case that could not be solved with i18next.} The
+framework uses custom syntax for messages, but also supports ICU
+MessageFormat \cite{icumf1} and its successor MessageFormat 2
+\cite{icumf2}, the industry-standard i18n language, through plugins.
+With proper setup, i18next can generate TypeScript definitions for
+type-safety, which covers most simple cases such as misspelled
+message keys or invalid placeholders.
 
 \textbf{Paraglide JS} \cite{paraglide} is a modern i18n framework in
 the JS ecosystem. It is spiritually similar to my work in that it
