@@ -174,38 +174,250 @@ prototype serves as a solid foundation for new features.
   ecosystem-dependent.
 }
 
-\newpage
+Tables~\ref{tab:checks}, \ref{tab:features}, and~\ref{tab:other}
+compare these solutions. For Mulan, I list its current state, the
+goals of this thesis, and my long-term plans. A dash means that the
+value does not matter for the goals of this thesis.
 
-\begin{longtable}{c|c|c|c|c}
-  \caption{Rating Existing i18n Solutions} \label{tab:pfams} \\
-  \hline
-  \textbf{Name} &
-  \textbf{Type-Safety} &
-  \textbf{Capabilities} &
-  \textbf{Syntax} &
-  \textbf{Ecosystem} \\
-  \hline
-  \endfirsthead
-  \multicolumn{3}{@{}l}{} \\
-  \hline
-  \endhead
-  \textbf{gettext}   & D & D & C & S \\
-  \textbf{Fluent}    & C & S & B & A \\
-  \textbf{i18next}   & A & A & A & F \\
-  \textbf{Paraglide} & S & B & A & F \\
-  \hline
-  \textbf{Mulan} &
-  S &
-  D \textrightarrow{} S
-  & B &
-  D \textrightarrow{} A \\
-  \hline
-\end{longtable}
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{What existing i18n solutions check at compile time}
+  \label{tab:checks}
+  \begingroup
+  \setlength{\tabcolsep}{3.8pt}
+  \begin{tabular}{@{}lcccc@{}}
+    \toprule
+    \textbf{Solution} &
+    \textbf{Keys} &
+    \textbf{Parameters} &
+    \textbf{
+      \begin{tabular}[b]{@{}c@{}}Locale\\consistency
+    \end{tabular}} &
+    \textbf{
+      \begin{tabular}[b]{@{}c@{}}Type-safety\\approach
+    \end{tabular}} \\
+    \midrule
+    gettext &
+    no &
+    no &
+    no &
+    none \\
+    %
+    Fluent (by itself) &
+    no &
+    no &
+    no &
+    none \\
+    %
+    Fluent + i18n-embed &
+    yes &
+    names (partly)\textsuperscript{a} &
+    no &
+    macros \\
+    %
+    Fluent + Fluent-Typed &
+    yes &
+    names and types\textsuperscript{b} &
+    yes &
+    code generation \\
+    %
+    Fluent + fluent-typescript &
+    yes &
+    names only &
+    no\textsuperscript{c} &
+    type declarations \\
+    %
+    i18next (TypeScript) &
+    yes &
+    names, some types\textsuperscript{d} &
+    no &
+    type declarations \\
+    %
+    Paraglide JS &
+    yes &
+    names only &
+    no\textsuperscript{c} &
+    code generation \\
+    \midrule
+    Mulan &
+    yes &
+    names and types\textsuperscript{e} &
+    yes &
+    code generation \\
+    \bottomrule
+    % Without \lineskiplimit, the note lines get large gaps between them.
+    \multicolumn{5}{@{}p{\linewidth}@{}}{%
+      \rule{0pt}{1.5em}\footnotesize\lineskiplimit=-\maxdimen
+      \textsuperscript{a}~Only against the fallback locale.
+      \textsuperscript{b}~Only strings and numbers.
+      \textsuperscript{c}~A parameter misspelled in a translation becomes
+      one more required parameter.
+      \textsuperscript{d}~Parameters without explicit type
+      annotations are not strictly type-checked.
+      \textsuperscript{e}~Today, only strings and markup functions.
+    }
+  \end{tabular}
+  \endgroup
 
-Currently, Mulan is not production-ready, and its goals are yet to be
-achieved. Thus, for now, Mulan scores D on \textit{Capabilities} and
-\textit{Ecosystem}: right now, Rust is the only compilation target,
-and the framework does not support advanced features such as
-pluralization, message variants, markup placeholders, or dynamic
-locale loading. However, as the tool progresses, it will gain more
-features, making it suitable for real-world use.
+  \bigskip
+  \caption{Expressiveness of existing i18n solutions}
+  \label{tab:features}
+  \begingroup
+  \setlength{\tabcolsep}{5pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc}
+    \toprule
+    \textbf{Solution} &
+    \textbf{Plurals} &
+    \textbf{Variants} &
+    \textbf{
+      \begin{tabular}[b]{@{}c@{}}References\\(nesting)
+    \end{tabular}} &
+    \textbf{Markup} &
+    \textbf{
+      \begin{tabular}[b]{@{}c@{}}Number/date\\formatting
+    \end{tabular}} \\
+    \midrule
+    ICU MessageFormat &
+    yes &
+    yes &
+    no &
+    no &
+    yes \\
+    %
+    MessageFormat 2 &
+    yes &
+    yes &
+    no &
+    yes &
+    partial\textsuperscript{a} \\
+    \midrule
+    gettext &
+    partial\textsuperscript{b} &
+    no &
+    no &
+    no &
+    no \\
+    %
+    Fluent &
+    yes &
+    yes &
+    yes &
+    partial\textsuperscript{c} &
+    yes \\
+    %
+    i18next &
+    yes &
+    yes &
+    yes &
+    partial\textsuperscript{c} &
+    yes \\
+    %
+    Paraglide JS &
+    yes &
+    yes &
+    no &
+    yes &
+    yes \\
+    \midrule
+    Mulan (today) &
+    no &
+    no &
+    no &
+    yes &
+    no \\
+    %
+    Mulan (thesis) &
+    no\textsuperscript{d} &
+    yes\textsuperscript{d} &
+    yes\textsuperscript{d} &
+    --- &
+    no \\
+    %
+    Mulan (long-term) &
+    yes &
+    yes &
+    yes &
+    yes &
+    yes \\
+    \bottomrule
+    % The notes take no width, so the columns above spread evenly.
+    \multicolumn{6}{@{}l@{}}{\makebox[0pt][l]{\parbox[t]{\linewidth}{%
+          \rule{0pt}{1.5em}\footnotesize\lineskiplimit=-\maxdimen
+          \textsuperscript{a}~Date and time functions are still drafts.
+          \textsuperscript{b}~One number per message, and no ordinals.
+          \textsuperscript{c}~The format has no markup natively.
+          HTML-like tags are parsed from the formatted text afterward.
+          \textsuperscript{d}~Plurals can be emulated with variants
+          and referencing in simple cases.
+    }}}
+  \end{tabular*}
+  \endgroup
+\end{table}
+
+\begin{table}[htbp]
+  \centering
+  \small
+  \caption{Formats and integration of existing i18n solutions}
+  \label{tab:other}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc}
+    \toprule
+    \textbf{Solution} &
+    \textbf{Languages} &
+    \textbf{Namespaces} &
+    \textbf{
+      \begin{tabular}[b]{@{}c@{}}Dynamic\\loading
+    \end{tabular}} &
+    \textbf{File format} \\
+    \midrule
+    gettext &
+    many &
+    partial\textsuperscript{a} &
+    yes &
+    PO \\
+    %
+    Fluent &
+    many &
+    no &
+    yes &
+    FTL \\
+    %
+    i18next &
+    JS/TS &
+    yes &
+    yes &
+    JSON \\
+    %
+    Paraglide JS &
+    JS/TS &
+    no\textsuperscript{b} &
+    no &
+    JSON \\
+    \midrule
+    Mulan (today) &
+    Rust &
+    yes &
+    no &
+    YAML \\
+    %
+    Mulan (thesis) &
+    Rust, Haskell &
+    --- &
+    no &
+    --- \\
+    %
+    Mulan (long-term) &
+    many &
+    yes &
+    yes &
+    many \\
+    \bottomrule
+    \multicolumn{5}{@{}l@{}}{\makebox[0pt][l]{\parbox[t]{\linewidth}{%
+          \rule{0pt}{1.5em}\footnotesize\lineskiplimit=-\maxdimen
+          \textsuperscript{a}~Separate domains and contexts, not nested keys.
+          \textsuperscript{b}~Keys like \texttt{nav.home} are allowed, but
+          each one is a separate flat function (\texttt{m["nav.home"]()},
+          not \texttt{m.nav.home()}).
+    }}}
+  \end{tabular*}
+\end{table}
