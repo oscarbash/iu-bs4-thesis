@@ -77,7 +77,16 @@ methods from messages whose parameter types are declared next to
 them. Ultimately, these tools only work in their own ecosystem, each
 with specific caveats.
 
-MessageFormat2...
+MessageFormat 2 \cite{icumf2}, its successor by the Unicode
+Consortium, became stable in CLDR 47 in 2025 \cite{cldr47}. It
+extends the feature set with custom functions, variable declarations,
+variants chosen by several selectors, and markup. With declarations,
+a message lists its parameters and their types in its own source,
+which makes compile-time checks easier. However, the standard only
+defines how messages are formatted and leaves typed bindings to
+tools. The only such tool I found is \texttt{@ccssmnn/intl}
+\cite{ccssmnn-intl}, a young (and seemingly abandoned) TypeScript
+library that only supports a subset of MessageFormat 2.
 
 While not using these formats directly, I have been taking
 inspiration from them to design Mulan. I chose to develop custom
