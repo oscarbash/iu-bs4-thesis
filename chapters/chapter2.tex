@@ -62,7 +62,20 @@ and generate typed functions from them.
 
 \section{Message Formats}
 
-ICU MessageFormat...
+ICU MessageFormat \cite{icumf1} is a popular standard for
+translatable messages. It inspired Fluent's syntax, and i18next and
+Paraglide support it directly through plugins. MessageFormat defines
+advanced features such as number and date formatting, plural and
+select variants, and nested messages inside variants, but the
+standard has no markup function injections or custom functions. The
+format itself does not define when parameter types are checked.
+Runtime libraries, such as FormatJS \cite{formatjs}, only read them
+when they format a message. Some tools check them at compile time:
+next-intl \cite{next-intl} can infer TypeScript types from them (as
+an opt-in feature), and Flutter \cite{flutter-l10n} generates Dart
+methods from messages whose parameter types are declared next to
+them. Ultimately, these tools only work in their own ecosystem, each
+with specific caveats.
 
 MessageFormat2...
 
